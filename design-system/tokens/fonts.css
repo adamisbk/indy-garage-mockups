@@ -1,0 +1,11 @@
+/* ============================================================
+   INDY SUPERBIKES — FONTS
+   SUBSTITUTION NOTE: the logo lettering is custom/outlined, so
+   no original font files exist. These are the nearest Google
+   Fonts matches — Saira (condensed technical grotesque) echoes
+   the heavy condensed "INDY" wordmark; Barlow is the clean,
+   squared body grotesque; Spline Sans Mono for specs/data.
+   Swap in licensed binaries via @font-face here if desired.
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Saira:ital,wght@0,500;0,600;0,700;0,800;0,900;1,700;1,800;1,900&family=Saira+Condensed:wght@600;700;800;900&family=Barlow:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Spline+Sans+Mono:wght@400;500;600&display=swap');

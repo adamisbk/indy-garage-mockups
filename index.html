@@ -1,0 +1,1693 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Indy Garage — Customer App Mockups</title>
+  <link rel="stylesheet" href="design-system/styles.css">
+  <style>
+    /* ============================================================
+       MOCKUP VIEWER PAGE
+       Black canvas, centered phone frames, labels above each.
+       ============================================================ */
+    body {
+      background: #050505;
+      min-height: 100vh;
+    }
+    .viewer {
+      padding: var(--space-16) var(--space-6) var(--space-24);
+    }
+    .viewer__header {
+      max-width: 880px;
+      margin: 0 auto var(--space-16);
+      text-align: center;
+    }
+    .viewer__header .eyebrow {
+      margin-bottom: var(--space-3);
+      display: block;
+    }
+    .viewer__header h1 {
+      font-size: var(--text-5xl);
+      letter-spacing: var(--tracking-tight);
+      margin-bottom: var(--space-3);
+    }
+    .viewer__header h1 em {
+      font-style: italic;
+      color: var(--accent);
+    }
+    .viewer__header p {
+      color: var(--text-secondary);
+      font-size: var(--text-md);
+      max-width: 640px;
+      margin: 0 auto var(--space-2);
+    }
+    .viewer__meta {
+      display: flex;
+      justify-content: center;
+      gap: var(--space-6);
+      flex-wrap: wrap;
+      margin-top: var(--space-6);
+      color: var(--text-muted);
+      font-size: var(--text-xs);
+      letter-spacing: var(--tracking-wider);
+      text-transform: uppercase;
+    }
+    .viewer__meta span strong {
+      color: var(--text-primary);
+      margin-left: var(--space-2);
+      letter-spacing: 0;
+      text-transform: none;
+    }
+    .viewer__phones {
+      display: flex;
+      gap: var(--space-16);
+      padding: var(--space-16) var(--space-6);
+      overflow-x: auto;
+      justify-content: flex-start;
+      align-items: flex-start;
+      min-width: min-content;
+    }
+    @media (min-width: 2200px) {
+      .viewer__phones { justify-content: center; }
+    }
+
+    /* ============================================================
+       IPHONE FRAME
+       390 x 844 — matches iPhone 14 logical points.
+       ============================================================ */
+    .phone {
+      flex: 0 0 auto;
+      position: relative;
+      width: 390px;
+      height: 844px;
+      background: var(--surface-base);
+      border-radius: 48px;
+      border: 6px solid #161616;
+      box-shadow: var(--shadow-xl), 0 0 0 1px #222 inset;
+      overflow: hidden;
+      isolation: isolate;
+    }
+    .phone__label {
+      position: absolute;
+      top: -52px;
+      left: 0;
+      right: 0;
+      text-align: center;
+      color: var(--accent);
+      font-family: var(--font-display);
+      font-weight: var(--fw-black);
+      font-size: var(--text-md);
+      letter-spacing: var(--tracking-widest);
+      text-transform: uppercase;
+    }
+    .phone__label small {
+      display: block;
+      color: var(--text-muted);
+      font-family: var(--font-body);
+      font-weight: var(--fw-regular);
+      font-size: var(--text-xs);
+      letter-spacing: var(--tracking-wide);
+      text-transform: none;
+      margin-top: 4px;
+    }
+    .phone__status {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 47px;
+      padding: 18px 26px 0;
+      font-family: var(--font-body);
+      font-weight: var(--fw-semibold);
+      font-size: 15px;
+      color: var(--text-primary);
+      position: relative;
+      z-index: 10;
+    }
+    .phone__status__icons {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .phone__status__icons svg { width: 16px; height: 16px; }
+    .phone__notch {
+      position: absolute;
+      top: 11px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 120px;
+      height: 32px;
+      background: #000;
+      border-radius: 20px;
+      z-index: 5;
+    }
+    .phone__home {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      bottom: 8px;
+      width: 134px;
+      height: 5px;
+      background: var(--gray-300);
+      border-radius: 999px;
+      z-index: 10;
+    }
+    .phone__screen {
+      position: absolute;
+      top: 47px;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .phone__content {
+      flex: 1;
+      overflow-y: auto;
+      overflow-x: hidden;
+      padding-bottom: var(--space-4);
+    }
+    .phone__content::-webkit-scrollbar { width: 0; }
+
+    /* ============================================================
+       APP HEADER (used across screens)
+       ============================================================ */
+    .app-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: var(--space-4) var(--space-5);
+      gap: var(--space-3);
+    }
+    .app-header__brand {
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+    }
+    .app-header__brand img {
+      width: 30px;
+      height: 30px;
+    }
+    .app-header__brand .name {
+      font-family: var(--font-display);
+      font-weight: var(--fw-black);
+      font-size: var(--text-md);
+      letter-spacing: var(--tracking-wider);
+      text-transform: uppercase;
+      color: var(--text-primary);
+    }
+    .app-header__avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--gray-700);
+      border: 2px solid var(--gray-600);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-display);
+      font-weight: var(--fw-bold);
+      font-size: var(--text-sm);
+      letter-spacing: var(--tracking-wide);
+      color: var(--text-primary);
+    }
+    .app-header__back {
+      width: 36px;
+      height: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: transparent;
+      border: none;
+      color: var(--text-primary);
+      cursor: pointer;
+    }
+    .app-header__back svg { width: 22px; height: 22px; }
+    .app-header__title {
+      font-family: var(--font-display);
+      font-weight: var(--fw-black);
+      font-size: var(--text-md);
+      letter-spacing: var(--tracking-widest);
+      text-transform: uppercase;
+      color: var(--text-primary);
+      flex: 1;
+      text-align: left;
+    }
+    .app-header__action {
+      color: var(--accent);
+      font-family: var(--font-heading);
+      font-weight: var(--fw-bold);
+      font-size: var(--text-xs);
+      letter-spacing: var(--tracking-wider);
+      text-transform: uppercase;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+    }
+
+    /* ============================================================
+       TAB BAR
+       ============================================================ */
+    .tabbar {
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      padding: var(--space-2) var(--space-4) var(--space-5);
+      border-top: 1px solid var(--border-subtle);
+      background: var(--surface-base);
+    }
+    .tabbar__item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      cursor: pointer;
+      padding: var(--space-2) var(--space-3);
+    }
+    .tabbar__item svg { width: 22px; height: 22px; }
+    .tabbar__item span {
+      font-family: var(--font-heading);
+      font-weight: var(--fw-bold);
+      font-size: 10px;
+      letter-spacing: var(--tracking-wider);
+      text-transform: uppercase;
+    }
+    .tabbar__item--active { color: var(--accent); }
+
+    /* ============================================================
+       SHARED CARD / SECTION STYLES
+       ============================================================ */
+    .section {
+      padding: 0 var(--space-5);
+      margin-bottom: var(--space-5);
+    }
+    .section__eyebrow {
+      font-family: var(--font-heading);
+      font-weight: var(--fw-bold);
+      font-size: var(--text-2xs);
+      letter-spacing: var(--tracking-widest);
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: var(--space-2);
+    }
+    .card {
+      background: var(--surface-raised);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      position: relative;
+    }
+    .card--accent::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 4px;
+      background: var(--accent);
+    }
+    .card--pad { padding: var(--space-5); }
+    .card--accent.card--pad { padding-left: calc(var(--space-5) + 4px); }
+
+    /* ============================================================
+       BUTTON (lightweight reimplementation of isbk-btn)
+       ============================================================ */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-2);
+      font-family: var(--font-heading);
+      font-weight: var(--fw-bold);
+      letter-spacing: var(--tracking-wide);
+      text-transform: uppercase;
+      border: 2px solid transparent;
+      border-radius: var(--radius-sm);
+      height: 44px;
+      padding: 0 var(--space-5);
+      font-size: var(--text-sm);
+      cursor: pointer;
+      transition: background var(--dur-fast) var(--ease-out),
+                  box-shadow var(--dur-fast) var(--ease-out);
+      white-space: nowrap;
+    }
+    .btn svg { width: 18px; height: 18px; }
+    .btn--primary { background: var(--accent); color: var(--accent-contrast); }
+    .btn--primary:hover { background: var(--accent-hover); box-shadow: var(--glow-yellow-lg); }
+    .btn--secondary { background: transparent; color: var(--text-primary); border-color: var(--border-strong); }
+    .btn--ghost { background: transparent; color: var(--text-secondary); }
+    .btn--block { display: flex; width: 100%; }
+    .btn--sm { height: 34px; padding: 0 var(--space-4); font-size: var(--text-xs); }
+    .btn--lg { height: 52px; padding: 0 var(--space-6); font-size: var(--text-md); }
+
+    /* ============================================================
+       BADGE
+       ============================================================ */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-family: var(--font-heading);
+      font-weight: var(--fw-bold);
+      font-size: var(--text-2xs);
+      letter-spacing: var(--tracking-wider);
+      text-transform: uppercase;
+      padding: 4px var(--space-2);
+      border-radius: var(--radius-xs);
+      line-height: 1;
+      border: 1px solid transparent;
+    }
+    .badge--solid { background: var(--accent); color: var(--accent-contrast); }
+    .badge--outline { background: transparent; color: var(--accent); border-color: var(--accent); }
+    .badge--neutral { background: var(--surface-overlay); color: var(--text-secondary); border-color: var(--border-default); }
+    .badge--success { background: rgba(39,194,129,0.16); color: var(--green-500); }
+    .badge--danger { background: rgba(229,57,43,0.18); color: #ff6b5e; }
+
+    /* ============================================================
+       SCREEN 1 — HOME
+       ============================================================ */
+    .home-greeting {
+      padding: 0 var(--space-5) var(--space-4);
+    }
+    .home-greeting .hello {
+      font-family: var(--font-display);
+      font-weight: var(--fw-black);
+      font-size: var(--text-2xl);
+      letter-spacing: var(--tracking-tight);
+      text-transform: uppercase;
+      color: var(--text-primary);
+      line-height: var(--leading-tight);
+    }
+    .home-greeting .hello em {
+      font-style: italic;
+      color: var(--accent);
+    }
+    .home-greeting .bike-line {
+      margin-top: 4px;
+      color: var(--text-secondary);
+      font-size: var(--text-sm);
+    }
+    .home-greeting .bike-line strong { color: var(--text-primary); }
+
+    .bike-hero {
+      margin: 0 var(--space-5) var(--space-5);
+      height: 200px;
+      background: var(--surface-raised);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      position: relative;
+    }
+    .bike-hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: var(--hazard-stripes);
+      opacity: 0.14;
+    }
+    .bike-hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 70% 60%, rgba(0,0,0,0) 0%, var(--surface-raised) 75%);
+    }
+    .bike-hero__placeholder {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-muted);
+      font-family: var(--font-heading);
+      font-weight: var(--fw-bold);
+      font-size: 11px;
+      letter-spacing: var(--tracking-widest);
+      text-transform: uppercase;
+      z-index: 1;
+    }
+    .bike-hero__overlay {
+      position: absolute;
+      left: var(--space-5);
+      right: var(--space-5);
+      bottom: var(--space-4);
+      z-index: 2;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: var(--space-3);
+    }
+    .bike-hero__mileage {
+      display: flex;
+      flex-direction: column;
+    }
+    .bike-hero__mileage .num {
+      font-family: var(--font-mono);
+      font-weight: var(--fw-semibold);
+      font-size: 44px;
+      line-height: 1;
+      color: var(--text-primary);
+      letter-spacing: -0.02em;
+      font-feature-settings: "tnum" 1;
+    }
+    .bike-hero__mileage .lbl {
+      font-family: var(--font-heading);
+      font-weight: var(--fw-bold);
+      font-size: 10px;
+      letter-spacing: var(--tracking-widest);
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+    .bike-hero__badge {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 4px;
+    }
+    .bike-hero__model {
+      font-family: var(--font-display);
+      font-weight: var(--fw-black);
+      font-style: italic;
+      font-size: var(--text-2xl);
+      letter-spacing: var(--tracking-tight);
+      text-transform: uppercase;
+      color: var(--accent);
+      line-height: 1;
+    }
+    .bike-hero__year {
+      font-family: var(--font-mono);
+      font-size: var(--text-xs);
+      color: var(--text-secondary);
+    }
+
+    .due-card {
+      padding: var(--space-4) var(--space-5);
+      display: flex;
+      align-items: center;
+      gap: var(--space-4);
+    }
+    .due-card__info { flex: 1; }
+    .due-card__eyebrow {
+      font-family: var(--font-heading);
+      font-weight: var(--fw-bold);
+      font-size: var(--text-2xs);
+      letter-spacing: var(--tracking-widest);
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+    .due-card__title {
+      font-family: var(--font-display);
+      font-weight: var(--fw-black);
+      font-size: var(--text-lg);
+      letter-spacing: var(--tracking-tight);
+      text-transform: uppercase;
+      color: var(--text-primary);
+      line-height: 1.1;
+      margin-bottom: 4px;
+    }
+    .due-card__detail {
+      font-family: var(--font-mono);
+      font-size: var(--text-xs);
+      color: var(--text-secondary);
+    }
+
+    .quick-actions {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--space-3);
+      padding: 0 var(--space-5);
+      margin-bottom: var(--space-5);
+    }
+    .quick {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-2);
+      padding: var(--space-4) var(--space-2);
+      background: var(--surface-raised);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      cursor: pointer;
+    }
+    .quick svg { width: 22px; height: 22px; color: var(--accent); }
+    .quick span {
+      font-family: var(--font-heading);
+      font-weight: var(--fw-bold);
+      font-size: 10px;
+      letter-spacing: var(--tracking-wider);
+      text-transform: uppercase;
+      color: var(--text-primary);
+      text-align: center;
+      line-height: 1.2;
+    }
+
+    .stat-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-3);
+      padding: 0 var(--space-5);
+      margin-bottom: var(--space-5);
+    }
+    .stat {
+      background: var(--surface-raised);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: var(--space-3) var(--space-4);
+    }
+    .stat__lbl {
+      font-family: var(--font-heading);
+      font-weight: var(--fw-bold);
+      font-size: var(--text-2xs);
+      letter-spacing: var(--tracking-widest);
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+    .stat__val {
+      font-family: var(--font-mono);
+      font-weight: var(--fw-semibold);
+      font-size: var(--text-md);
+      color: var(--text-primary);
+      font-feature-settings: "tnum" 1;
+    }
+    .stat__sub {
+      font-size: var(--text-xs);
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* ============================================================
+       SCREEN 2 — SERVICE HISTORY
+       ============================================================ */
+    .filter-row {
+      display: flex;
+      gap: var(--space-2);
+      padding: var(--space-2) var(--space-5) var(--space-4);
+      overflow-x: auto;
+    }
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 6px var(--space-3);
+      border-radius: var(--radius-pill);
+      background: var(--surface-raised);
+      border: 1px solid var(--border-subtle);
+      font-family: var(--font-heading);
+      font-weight: var(--fw-bold);
+      font-size: var(--text-xs);
+      letter-spacing: var(--tracking-wide);
+      text-transform: uppercase;
+      color: var(--text-secondary);
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .chip--active {
+      background: var(--accent);
+      color: var(--accent-contrast);
+      border-color: var(--accent);
+    }
+
+    .timeline {
+      padding: 0 var(--space-5);
+      position: relative;
+    }
+    .timeline::before {
+      content: "";
+      position: absolute;
+      left: calc(var(--space-5) + 9px);
+      top: 6px;
+      bottom: 0;
+      width: 2px;
+      background: var(--border-subtle);
+    }
+    .tl-entry {
+      position: relative;
+      padding-left: var(--space-8);
+      padding-bottom: var(--space-5);
+    }
+    .tl-entry::before {
+      content: "";
+      position: absolute;
+      left: 4px;
+      top: 6px;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--surface-raised);
+      border: 2px solid var(--accent);
+      z-index: 1;
+    }
+    .tl-entry--other::before {
+      border-color: var(--border-strong);
+    }
+    .tl-entry__header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-2);
+      margin-bottom: 4px;
+    }
+    .tl-entry__date {
+      font-family: var(--font-mono);
+      font-size: var(--text-xs);
+      color: var(--text-secondary);
+      letter-spacing: 0;
+    }
+    .tl-entry__shop {
+      font-family: var(--font-heading);
+      font-weight: var(--fw-bold);
+      font-size: 10px;
+      letter-spacing: var(--tracking-wider);
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+    .tl-entry--other .tl-entry__shop {
+      color: var(--text-muted);
+    }
+    .tl-entry__work {
+      font-family: var(--font-display);
+      font-weight: var(--fw-bold);
+      font-size: var(--text-md);
+      letter-spacing: var(--tracking-tight);
+      text-transform: uppercase;
+      color: var(--text-primary);
+      line-height: 1.15;
+      margin-bottom: var(--space-2);
+    }
+    .tl-entry__meta {
+      display: flex;
+      gap: var(--space-3);
+      flex-wrap: wrap;
+      font-family: var(--font-mono);
+      font-size: var(--text-xs);
+      color: var(--text-muted);
+      font-feature-settings: "tnum" 1;
+    }
+    .tl-entry__meta strong {
+      color: var(--text-secondary);
+      font-weight: var(--fw-medium);
+    }
+    .tl-entry__notes {
+      margin-top: var(--space-2);
+      font-size: var(--text-xs);
+      color: var(--text-secondary);
+      line-height: 1.45;
+    }
+
+    /* ============================================================
+       SCREEN 3 — UPCOMING SERVICE DETAIL
+       ============================================================ */
+    .due-hero {
+      margin: var(--space-3) var(--space-5) var(--space-5);
+      padding: var(--space-5);
+      background: var(--surface-raised);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      position: relative;
+      overflow: hidden;
+    }
+    .due-hero__stripe {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 8px;
+      background: var(--hazard-stripes);
+      opacity: 0.9;
+    }
+    .due-hero__eyebrow {
+      margin-top: var(--space-2);
+      font-family: var(--font-heading);
+      font-weight: var(--fw-bold);
+      font-size: var(--text-2xs);
+      letter-spacing: var(--tracking-widest);
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: var(--space-2);
+    }
+    .due-hero__title {
+      font-family: var(--font-display);
+      font-weight: var(--fw-black);
+      font-size: var(--text-2xl);
+      letter-spacing: var(--tracking-tight);
+      text-transform: uppercase;
+      color: var(--text-primary);
+      line-height: var(--leading-tight);
+      margin-bottom: var(--space-3);
+    }
+    .due-hero__title em { font-style: italic; color: var(--accent); }
+    .due-hero__when {
+      display: flex;
+      gap: var(--space-5);
+      padding-top: var(--space-3);
+      border-top: 1px solid var(--border-subtle);
+    }
+    .due-hero__when div {
+      flex: 1;
+    }
+    .due-hero__when .lbl {
+      font-family: var(--font-heading);
+      font-weight: var(--fw-bold);
+      font-size: var(--text-2xs);
+      letter-spacing: var(--tracking-widest);
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+    .due-hero__when .val {
+      font-family: var(--font-mono);
+      font-weight: var(--fw-semibold);
+      font-size: var(--text-md);
+      color: var(--text-primary);
+      font-feature-settings: "tnum" 1;
+    }
+
+    .why-card {
+      margin: 0 var(--space-5) var(--space-5);
+      padding: var(--space-4) var(--space-5);
+      background: var(--surface-raised);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+    }
+    .why-card .lbl {
+      font-family: var(--font-heading);
+      font-weight: var(--fw-bold);
+      font-size: var(--text-2xs);
+      letter-spacing: var(--tracking-widest);
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: var(--space-2);
+    }
+    .why-card p {
+      color: var(--text-secondary);
+      font-size: var(--text-sm);
+      line-height: 1.55;
+    }
+    .why-card p strong { color: var(--text-primary); }
+
+    .cta-stack {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-3);
+      padding: 0 var(--space-5) var(--space-5);
+    }
+    .cta-stack__note {
+      font-size: var(--text-xs);
+      color: var(--text-muted);
+      text-align: center;
+      margin-top: 2px;
+    }
+
+    .checklist {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+    .checklist li {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-3);
+      padding: var(--space-2) 0;
+      color: var(--text-secondary);
+      font-size: var(--text-sm);
+      line-height: 1.4;
+    }
+    .checklist li svg {
+      flex-shrink: 0;
+      width: 16px;
+      height: 16px;
+      color: var(--accent);
+      margin-top: 2px;
+    }
+
+    /* ============================================================
+       SCREEN 4 — BOOK APPOINTMENT
+       ============================================================ */
+    .form-section {
+      padding: 0 var(--space-5);
+      margin-bottom: var(--space-5);
+    }
+    .form-section__label {
+      font-family: var(--font-heading);
+      font-weight: var(--fw-bold);
+      font-size: var(--text-2xs);
+      letter-spacing: var(--tracking-widest);
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: var(--space-3);
+      display: block;
+    }
+    .service-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-2);
+    }
+    .service-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-2);
+      padding: var(--space-2) var(--space-3);
+      border-radius: var(--radius-sm);
+      background: var(--surface-raised);
+      border: 1px solid var(--border-subtle);
+      font-family: var(--font-heading);
+      font-weight: var(--fw-bold);
+      font-size: var(--text-xs);
+      letter-spacing: var(--tracking-wide);
+      text-transform: uppercase;
+      color: var(--text-secondary);
+      cursor: pointer;
+    }
+    .service-chip svg { width: 14px; height: 14px; }
+    .service-chip--selected {
+      background: rgba(252,234,16,0.10);
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .date-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: var(--space-2);
+    }
+    .date-cell {
+      padding: var(--space-3) var(--space-2);
+      background: var(--surface-raised);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      text-align: center;
+      cursor: pointer;
+    }
+    .date-cell .dow {
+      font-family: var(--font-heading);
+      font-weight: var(--fw-bold);
+      font-size: 10px;
+      letter-spacing: var(--tracking-wider);
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+    .date-cell .dom {
+      font-family: var(--font-mono);
+      font-weight: var(--fw-semibold);
+      font-size: var(--text-lg);
+      color: var(--text-primary);
+      font-feature-settings: "tnum" 1;
+      line-height: 1;
+    }
+    .date-cell--selected {
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+    .date-cell--selected .dow { color: var(--accent-contrast); opacity: 0.7; }
+    .date-cell--selected .dom { color: var(--accent-contrast); }
+    .date-cell--disabled { opacity: 0.35; cursor: not-allowed; }
+
+    .time-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--space-2);
+    }
+    .time-cell {
+      padding: var(--space-3) var(--space-2);
+      background: var(--surface-raised);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      text-align: center;
+      font-family: var(--font-mono);
+      font-weight: var(--fw-semibold);
+      font-size: var(--text-sm);
+      color: var(--text-primary);
+      font-feature-settings: "tnum" 1;
+      cursor: pointer;
+    }
+    .time-cell--selected {
+      background: var(--accent);
+      color: var(--accent-contrast);
+      border-color: var(--accent);
+    }
+    .time-cell--disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+      text-decoration: line-through;
+    }
+
+    .field {
+      width: 100%;
+      padding: var(--space-3) var(--space-4);
+      background: var(--surface-raised);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      color: var(--text-primary);
+      font-family: var(--font-body);
+      font-size: var(--text-sm);
+      line-height: 1.5;
+      resize: none;
+    }
+    .field::placeholder { color: var(--text-muted); }
+
+    .summary-card {
+      margin: 0 var(--space-5) var(--space-4);
+      padding: var(--space-4) var(--space-5);
+      background: var(--surface-overlay);
+      border: 1px dashed var(--border-default);
+      border-radius: var(--radius-md);
+      font-size: var(--text-xs);
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+    .summary-card strong { color: var(--text-primary); }
+
+    /* ============================================================
+       SCREEN 5 — MAINTENANCE GUIDE
+       ============================================================ */
+    .guide-hero {
+      padding: var(--space-3) var(--space-5) var(--space-5);
+    }
+    .guide-hero__eyebrow {
+      font-family: var(--font-heading);
+      font-weight: var(--fw-bold);
+      font-size: var(--text-2xs);
+      letter-spacing: var(--tracking-widest);
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: var(--space-2);
+    }
+    .guide-hero__title {
+      font-family: var(--font-display);
+      font-weight: var(--fw-black);
+      font-style: italic;
+      font-size: var(--text-3xl);
+      letter-spacing: var(--tracking-tight);
+      text-transform: uppercase;
+      color: var(--text-primary);
+      line-height: 0.95;
+      margin-bottom: var(--space-3);
+    }
+    .guide-hero__sub {
+      color: var(--text-secondary);
+      font-size: var(--text-sm);
+      line-height: 1.55;
+    }
+
+    .guide-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: var(--space-2);
+      padding: 0 var(--space-5);
+      margin-bottom: var(--space-5);
+    }
+
+    .guide-section {
+      padding: 0 var(--space-5);
+      margin-bottom: var(--space-5);
+    }
+    .guide-section__title {
+      font-family: var(--font-display);
+      font-weight: var(--fw-bold);
+      font-size: var(--text-md);
+      letter-spacing: var(--tracking-tight);
+      text-transform: uppercase;
+      color: var(--text-primary);
+      margin-bottom: var(--space-3);
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+    }
+    .guide-section__title svg { width: 18px; height: 18px; color: var(--accent); }
+
+    .tool-list,
+    .parts-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-1);
+    }
+    .tool-list li {
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+      padding: var(--space-2) 0;
+      color: var(--text-secondary);
+      font-size: var(--text-sm);
+    }
+    .tool-list li svg {
+      width: 14px;
+      height: 14px;
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+    .parts-list li {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-3);
+      padding: var(--space-3) 0;
+      border-bottom: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      font-size: var(--text-sm);
+    }
+    .parts-list li:last-child { border-bottom: none; }
+    .parts-list .name { flex: 1; color: var(--text-primary); }
+    .parts-list .price {
+      font-family: var(--font-mono);
+      font-weight: var(--fw-semibold);
+      font-size: var(--text-xs);
+      color: var(--text-primary);
+      font-feature-settings: "tnum" 1;
+    }
+    .parts-list .add {
+      font-family: var(--font-heading);
+      font-weight: var(--fw-bold);
+      font-size: 10px;
+      letter-spacing: var(--tracking-wider);
+      text-transform: uppercase;
+      color: var(--accent);
+      background: transparent;
+      border: none;
+      cursor: pointer;
+    }
+
+    .specs-toggle {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: var(--space-4) var(--space-5);
+      background: var(--surface-raised);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      font-family: var(--font-display);
+      font-weight: var(--fw-bold);
+      font-size: var(--text-sm);
+      letter-spacing: var(--tracking-wide);
+      text-transform: uppercase;
+      color: var(--text-primary);
+      margin-bottom: var(--space-3);
+    }
+    .specs-toggle svg { width: 18px; height: 18px; color: var(--accent); }
+
+    .specs-card {
+      padding: var(--space-4) var(--space-5);
+      background: var(--surface-sunken);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      font-family: var(--font-mono);
+      font-size: var(--text-xs);
+      color: var(--text-secondary);
+      font-feature-settings: "tnum" 1;
+    }
+    .specs-card dl {
+      display: grid;
+      grid-template-columns: max-content 1fr;
+      gap: var(--space-2) var(--space-4);
+      margin: 0;
+    }
+    .specs-card dt {
+      color: var(--text-muted);
+      letter-spacing: var(--tracking-wide);
+      text-transform: uppercase;
+      font-size: 10px;
+      font-family: var(--font-heading);
+      font-weight: var(--fw-bold);
+      align-self: center;
+    }
+    .specs-card dd {
+      margin: 0;
+      color: var(--text-primary);
+    }
+    .specs-card .warn {
+      margin-top: var(--space-3);
+      padding-top: var(--space-3);
+      border-top: 1px dashed var(--border-default);
+      font-family: var(--font-body);
+      font-size: 11px;
+      color: var(--text-muted);
+      line-height: 1.5;
+      letter-spacing: 0;
+      text-transform: none;
+    }
+
+    .liability-cta {
+      margin: var(--space-2) var(--space-5) var(--space-5);
+      padding: var(--space-4) var(--space-5);
+      background: var(--surface-overlay);
+      border: 1px solid var(--border-default);
+      border-radius: var(--radius-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-3);
+    }
+    .liability-cta__head {
+      font-family: var(--font-display);
+      font-weight: var(--fw-bold);
+      font-size: var(--text-md);
+      letter-spacing: var(--tracking-tight);
+      text-transform: uppercase;
+      color: var(--text-primary);
+      line-height: 1.1;
+    }
+    .liability-cta__sub {
+      font-size: var(--text-xs);
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+  </style>
+</head>
+<body>
+  <div class="viewer">
+    <header class="viewer__header">
+      <span class="eyebrow">Mockup · 2026-06-16 · Strawman v1</span>
+      <h1>INDY <em>GARAGE</em></h1>
+      <p>Customer app — five-screen walkthrough for team review. Built on the Indy Superbikes design system (yellow on black, Saira Condensed display, Barlow body, Spline Sans Mono for specs).</p>
+      <div class="viewer__meta">
+        <span>Persona <strong>New owner + DIY-curious rider</strong></span>
+        <span>Hero bike <strong>2018 Yamaha YZF-R6</strong></span>
+        <span>Goal <strong>Educate → convert to booking</strong></span>
+      </div>
+    </header>
+
+    <div class="viewer__phones">
+
+      <!-- ============================================================
+           SCREEN 1 — HOME / BIKE PROFILE
+           ============================================================ -->
+      <div class="phone">
+        <div class="phone__label">1 · Home<small>Bike profile + next service</small></div>
+        <div class="phone__notch"></div>
+        <div class="phone__status">
+          <span>9:41</span>
+          <div class="phone__status__icons">
+            <i data-lucide="signal"></i>
+            <i data-lucide="wifi"></i>
+            <i data-lucide="battery-full"></i>
+          </div>
+        </div>
+        <div class="phone__screen">
+          <div class="phone__content">
+
+            <div class="app-header">
+              <div class="app-header__brand">
+                <img src="design-system/assets/logos/indy-badge.svg" alt="Indy Superbikes badge">
+                <span class="name">Indy Garage</span>
+              </div>
+              <div class="app-header__avatar">AM</div>
+            </div>
+
+            <div class="home-greeting">
+              <div class="hello">Hey <em>Alex.</em></div>
+              <div class="bike-line">Looking at your <strong>2018 YZF-R6</strong></div>
+            </div>
+
+            <div class="bike-hero">
+              <div class="bike-hero__placeholder">[ bike photo placeholder ]</div>
+              <div class="bike-hero__overlay">
+                <div class="bike-hero__mileage">
+                  <span class="num">8,420</span>
+                  <span class="lbl">Miles · updated 2 days ago</span>
+                </div>
+                <div class="bike-hero__badge">
+                  <span class="bike-hero__model">YZF-R6</span>
+                  <span class="bike-hero__year">2018 · Yamaha</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="section">
+              <div class="card card--accent card--pad">
+                <div class="due-card" style="padding:0">
+                  <div class="due-card__info">
+                    <div class="due-card__eyebrow">Next service due</div>
+                    <div class="due-card__title">Chain maintenance</div>
+                    <div class="due-card__detail">In 580 miles · est. 3 weeks</div>
+                  </div>
+                  <button class="btn btn--primary btn--sm">Book</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="quick-actions">
+              <div class="quick">
+                <i data-lucide="history"></i>
+                <span>Service<br>History</span>
+              </div>
+              <div class="quick">
+                <i data-lucide="wrench"></i>
+                <span>Do It<br>Myself</span>
+              </div>
+              <div class="quick">
+                <i data-lucide="calendar-plus"></i>
+                <span>Book<br>Service</span>
+              </div>
+            </div>
+
+            <div class="section">
+              <div class="section__eyebrow">At a glance</div>
+              <div class="stat-row" style="padding:0">
+                <div class="stat">
+                  <div class="stat__lbl">Last serviced</div>
+                  <div class="stat__val">May 2026</div>
+                  <div class="stat__sub">7,840 mi · Oil + filter</div>
+                </div>
+                <div class="stat">
+                  <div class="stat__lbl">Next track day</div>
+                  <div class="stat__val">Jul 18</div>
+                  <div class="stat__sub">Putnam Park</div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          <div class="tabbar">
+            <button class="tabbar__item tabbar__item--active">
+              <i data-lucide="home"></i><span>Home</span>
+            </button>
+            <button class="tabbar__item">
+              <i data-lucide="history"></i><span>History</span>
+            </button>
+            <button class="tabbar__item">
+              <i data-lucide="wrench"></i><span>Maintain</span>
+            </button>
+            <button class="tabbar__item">
+              <i data-lucide="user"></i><span>Profile</span>
+            </button>
+          </div>
+        </div>
+        <div class="phone__home"></div>
+      </div>
+
+      <!-- ============================================================
+           SCREEN 2 — SERVICE HISTORY
+           ============================================================ -->
+      <div class="phone">
+        <div class="phone__label">2 · History<small>Service timeline</small></div>
+        <div class="phone__notch"></div>
+        <div class="phone__status">
+          <span>9:41</span>
+          <div class="phone__status__icons">
+            <i data-lucide="signal"></i><i data-lucide="wifi"></i><i data-lucide="battery-full"></i>
+          </div>
+        </div>
+        <div class="phone__screen">
+          <div class="phone__content">
+
+            <div class="app-header">
+              <button class="app-header__back"><i data-lucide="chevron-left"></i></button>
+              <div class="app-header__title">Service History</div>
+              <button class="app-header__action">Export</button>
+            </div>
+
+            <div class="filter-row">
+              <span class="chip chip--active">All · 7</span>
+              <span class="chip">Indy Superbikes · 5</span>
+              <span class="chip">Other shops · 1</span>
+              <span class="chip">Self · 1</span>
+            </div>
+
+            <div class="timeline">
+
+              <div class="tl-entry">
+                <div class="tl-entry__header">
+                  <span class="tl-entry__date">May 14, 2026</span>
+                  <span class="tl-entry__shop">Indy Superbikes</span>
+                </div>
+                <div class="tl-entry__work">Oil change + filter</div>
+                <div class="tl-entry__meta">
+                  <span>7,840 mi</span>
+                  <span>RO# <strong>4127</strong></span>
+                  <span>$92.50</span>
+                </div>
+                <div class="tl-entry__notes">Motul 5100 10W-40, OEM filter. Tech: Mike. Chain inspected, tension OK.</div>
+              </div>
+
+              <div class="tl-entry">
+                <div class="tl-entry__header">
+                  <span class="tl-entry__date">Mar 02, 2026</span>
+                  <span class="tl-entry__shop">Indy Superbikes</span>
+                </div>
+                <div class="tl-entry__work">Tire change · Front + rear</div>
+                <div class="tl-entry__meta">
+                  <span>7,210 mi</span>
+                  <span>RO# <strong>3984</strong></span>
+                  <span>$648.00</span>
+                </div>
+                <div class="tl-entry__notes">Pirelli Diablo Rosso IV. Balanced + valve stems replaced.</div>
+              </div>
+
+              <div class="tl-entry">
+                <div class="tl-entry__header">
+                  <span class="tl-entry__date">Nov 18, 2025</span>
+                  <span class="tl-entry__shop">Indy Superbikes</span>
+                </div>
+                <div class="tl-entry__work">Track-day inspection</div>
+                <div class="tl-entry__meta">
+                  <span>6,950 mi</span>
+                  <span>RO# <strong>3702</strong></span>
+                  <span>$120.00</span>
+                </div>
+                <div class="tl-entry__notes">Brake pads at 60%, fluid bleed, safety-wire check. Cleared.</div>
+              </div>
+
+              <div class="tl-entry tl-entry--other">
+                <div class="tl-entry__header">
+                  <span class="tl-entry__date">Aug 22, 2025</span>
+                  <span class="tl-entry__shop">Self · added by you</span>
+                </div>
+                <div class="tl-entry__work">Chain clean + lube</div>
+                <div class="tl-entry__meta">
+                  <span>6,210 mi</span>
+                  <span>DIY</span>
+                </div>
+              </div>
+
+              <div class="tl-entry">
+                <div class="tl-entry__header">
+                  <span class="tl-entry__date">Jun 05, 2025</span>
+                  <span class="tl-entry__shop">Indy Superbikes</span>
+                </div>
+                <div class="tl-entry__work">Oil change + brake fluid</div>
+                <div class="tl-entry__meta">
+                  <span>5,640 mi</span>
+                  <span>RO# <strong>3318</strong></span>
+                  <span>$148.00</span>
+                </div>
+              </div>
+
+              <div class="tl-entry tl-entry--other">
+                <div class="tl-entry__header">
+                  <span class="tl-entry__date">Feb 12, 2025</span>
+                  <span class="tl-entry__shop">Previous shop · Indianapolis</span>
+                </div>
+                <div class="tl-entry__work">Annual service</div>
+                <div class="tl-entry__meta">
+                  <span>4,890 mi</span>
+                  <span>Imported from receipt</span>
+                </div>
+              </div>
+
+            </div>
+
+          </div>
+
+          <div class="tabbar">
+            <button class="tabbar__item"><i data-lucide="home"></i><span>Home</span></button>
+            <button class="tabbar__item tabbar__item--active"><i data-lucide="history"></i><span>History</span></button>
+            <button class="tabbar__item"><i data-lucide="wrench"></i><span>Maintain</span></button>
+            <button class="tabbar__item"><i data-lucide="user"></i><span>Profile</span></button>
+          </div>
+        </div>
+        <div class="phone__home"></div>
+      </div>
+
+      <!-- ============================================================
+           SCREEN 3 — UPCOMING SERVICE DETAIL
+           ============================================================ -->
+      <div class="phone">
+        <div class="phone__label">3 · Up next<small>What's due + why</small></div>
+        <div class="phone__notch"></div>
+        <div class="phone__status">
+          <span>9:41</span>
+          <div class="phone__status__icons">
+            <i data-lucide="signal"></i><i data-lucide="wifi"></i><i data-lucide="battery-full"></i>
+          </div>
+        </div>
+        <div class="phone__screen">
+          <div class="phone__content">
+
+            <div class="app-header">
+              <button class="app-header__back"><i data-lucide="chevron-left"></i></button>
+              <div class="app-header__title">Up Next</div>
+            </div>
+
+            <div class="due-hero">
+              <div class="due-hero__stripe"></div>
+              <div class="due-hero__eyebrow">Due in 580 mi · est. 3 weeks</div>
+              <div class="due-hero__title">Chain<br><em>maintenance</em></div>
+              <div class="due-hero__when">
+                <div>
+                  <div class="lbl">By mileage</div>
+                  <div class="val">9,000 mi</div>
+                </div>
+                <div>
+                  <div class="lbl">Or by date</div>
+                  <div class="val">Jul 07, 2026</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="why-card">
+              <div class="lbl">Why it matters</div>
+              <p>Your chain transfers <strong>117 hp from a 600cc sportbike straight to the rear wheel.</strong> Slack outside spec causes hard shifts, sprocket wear, and in rare cases a snapped chain at speed. On the R6, we lube every 600 mi and re-tension every 3,000.</p>
+            </div>
+
+            <div class="section">
+              <div class="section__eyebrow">What's involved</div>
+              <ul class="checklist">
+                <li><i data-lucide="check"></i><span>Clean chain with degreaser, dry thoroughly</span></li>
+                <li><i data-lucide="check"></i><span>Apply chain lube to inner side of lower run</span></li>
+                <li><i data-lucide="check"></i><span>Check tension at center of lower run (1.0–1.4" slack)</span></li>
+                <li><i data-lucide="check"></i><span>Inspect sprockets for hooking or wear</span></li>
+                <li><i data-lucide="check"></i><span>Verify axle nut torque if you re-tensioned</span></li>
+              </ul>
+            </div>
+
+            <div class="cta-stack">
+              <button class="btn btn--primary btn--block btn--lg">
+                <i data-lucide="calendar-plus"></i>
+                Book this service
+              </button>
+              <button class="btn btn--secondary btn--block">
+                <i data-lucide="wrench"></i>
+                I'll do it myself · See guide
+              </button>
+              <div class="cta-stack__note">Booking confirms with our team within 1 business day.</div>
+            </div>
+
+          </div>
+
+          <div class="tabbar">
+            <button class="tabbar__item tabbar__item--active"><i data-lucide="home"></i><span>Home</span></button>
+            <button class="tabbar__item"><i data-lucide="history"></i><span>History</span></button>
+            <button class="tabbar__item"><i data-lucide="wrench"></i><span>Maintain</span></button>
+            <button class="tabbar__item"><i data-lucide="user"></i><span>Profile</span></button>
+          </div>
+        </div>
+        <div class="phone__home"></div>
+      </div>
+
+      <!-- ============================================================
+           SCREEN 4 — BOOK APPOINTMENT
+           ============================================================ -->
+      <div class="phone">
+        <div class="phone__label">4 · Book<small>Request appointment</small></div>
+        <div class="phone__notch"></div>
+        <div class="phone__status">
+          <span>9:41</span>
+          <div class="phone__status__icons">
+            <i data-lucide="signal"></i><i data-lucide="wifi"></i><i data-lucide="battery-full"></i>
+          </div>
+        </div>
+        <div class="phone__screen">
+          <div class="phone__content">
+
+            <div class="app-header">
+              <button class="app-header__back"><i data-lucide="chevron-left"></i></button>
+              <div class="app-header__title">Book Service</div>
+            </div>
+
+            <div class="form-section">
+              <label class="form-section__label">What do you need?</label>
+              <div class="service-chips">
+                <span class="service-chip service-chip--selected"><i data-lucide="link"></i>Chain</span>
+                <span class="service-chip"><i data-lucide="droplet"></i>Oil + filter</span>
+                <span class="service-chip"><i data-lucide="circle"></i>Tires</span>
+                <span class="service-chip"><i data-lucide="flag"></i>Track prep</span>
+                <span class="service-chip"><i data-lucide="zap"></i>ECU tune</span>
+                <span class="service-chip"><i data-lucide="search"></i>Diagnose</span>
+                <span class="service-chip"><i data-lucide="more-horizontal"></i>Other</span>
+              </div>
+            </div>
+
+            <div class="form-section">
+              <label class="form-section__label">Pick a day · next available</label>
+              <div class="date-row">
+                <div class="date-cell"><div class="dow">Tue</div><div class="dom">17</div></div>
+                <div class="date-cell date-cell--selected"><div class="dow">Wed</div><div class="dom">18</div></div>
+                <div class="date-cell"><div class="dow">Thu</div><div class="dom">19</div></div>
+                <div class="date-cell"><div class="dow">Fri</div><div class="dom">20</div></div>
+              </div>
+            </div>
+
+            <div class="form-section">
+              <label class="form-section__label">Pick a time · Wed Jun 18</label>
+              <div class="time-row">
+                <div class="time-cell">10:00</div>
+                <div class="time-cell">11:00</div>
+                <div class="time-cell time-cell--disabled">12:00</div>
+                <div class="time-cell time-cell--selected">1:00</div>
+                <div class="time-cell">2:00</div>
+                <div class="time-cell">3:00</div>
+              </div>
+            </div>
+
+            <div class="form-section">
+              <label class="form-section__label">Notes for the tech (optional)</label>
+              <textarea class="field" rows="3" placeholder="Anything we should know? Symptoms, mods, things you've tried..."></textarea>
+            </div>
+
+            <div class="summary-card">
+              <strong>You'll be confirmed</strong> by call or text within 1 business day. Drop-off is at <strong>9700 Lakeshore Dr E, Carmel</strong>. We hold the slot for 30 minutes.
+            </div>
+
+            <div class="cta-stack">
+              <button class="btn btn--primary btn--block btn--lg">Request appointment</button>
+            </div>
+
+          </div>
+
+          <div class="tabbar">
+            <button class="tabbar__item"><i data-lucide="home"></i><span>Home</span></button>
+            <button class="tabbar__item"><i data-lucide="history"></i><span>History</span></button>
+            <button class="tabbar__item"><i data-lucide="wrench"></i><span>Maintain</span></button>
+            <button class="tabbar__item"><i data-lucide="user"></i><span>Profile</span></button>
+          </div>
+        </div>
+        <div class="phone__home"></div>
+      </div>
+
+      <!-- ============================================================
+           SCREEN 5 — MAINTENANCE GUIDE
+           ============================================================ -->
+      <div class="phone">
+        <div class="phone__label">5 · Guide<small>Persona 3 + 1 dual layer</small></div>
+        <div class="phone__notch"></div>
+        <div class="phone__status">
+          <span>9:41</span>
+          <div class="phone__status__icons">
+            <i data-lucide="signal"></i><i data-lucide="wifi"></i><i data-lucide="battery-full"></i>
+          </div>
+        </div>
+        <div class="phone__screen">
+          <div class="phone__content">
+
+            <div class="app-header">
+              <button class="app-header__back"><i data-lucide="chevron-left"></i></button>
+              <div class="app-header__title">Chain Care</div>
+              <button class="app-header__action">Save</button>
+            </div>
+
+            <div class="guide-hero">
+              <div class="guide-hero__eyebrow">For your 2018 YZF-R6</div>
+              <div class="guide-hero__title">Clean &amp; lube<br>the chain</div>
+              <div class="guide-hero__sub">A 15-minute job you can do in your garage with the bike on a paddock stand. Do it every 600 miles — sooner if you ride in the rain.</div>
+            </div>
+
+            <div class="guide-stats">
+              <div class="stat">
+                <div class="stat__lbl">Time</div>
+                <div class="stat__val">15 min</div>
+              </div>
+              <div class="stat">
+                <div class="stat__lbl">Difficulty</div>
+                <div class="stat__val">Easy</div>
+              </div>
+              <div class="stat">
+                <div class="stat__lbl">Cost</div>
+                <div class="stat__val">~$0</div>
+              </div>
+            </div>
+
+            <div class="guide-section">
+              <div class="guide-section__title">
+                <i data-lucide="package"></i>You'll need
+              </div>
+              <ul class="tool-list">
+                <li><i data-lucide="circle-dot"></i>Paddock stand (rear)</li>
+                <li><i data-lucide="circle-dot"></i>Chain cleaner (Motul C1 or similar)</li>
+                <li><i data-lucide="circle-dot"></i>Chain lube (Motul C2+ for street)</li>
+                <li><i data-lucide="circle-dot"></i>Soft brush + clean rags</li>
+                <li><i data-lucide="circle-dot"></i>Nitrile gloves</li>
+              </ul>
+            </div>
+
+            <div class="guide-section">
+              <div class="guide-section__title">
+                <i data-lucide="shopping-bag"></i>Parts &amp; supplies
+              </div>
+              <ul class="parts-list">
+                <li>
+                  <span class="name">Motul C1 Chain Clean</span>
+                  <span class="price">$16.99</span>
+                  <button class="add">+ Add</button>
+                </li>
+                <li>
+                  <span class="name">Motul C2+ Chain Lube</span>
+                  <span class="price">$19.99</span>
+                  <button class="add">+ Add</button>
+                </li>
+                <li>
+                  <span class="name">Microfiber rag · 10pk</span>
+                  <span class="price">$8.50</span>
+                  <button class="add">+ Add</button>
+                </li>
+              </ul>
+            </div>
+
+            <button class="specs-toggle" style="margin: 0 var(--space-5) var(--space-3); width: calc(100% - var(--space-10));">
+              <span>Specs &amp; torque · R6 (Persona 1)</span>
+              <i data-lucide="chevron-down"></i>
+            </button>
+
+            <div class="guide-section">
+              <div class="specs-card">
+                <dl>
+                  <dt>Chain slack</dt><dd>25–35 mm (1.0–1.4 in) at mid-run, on stand</dd>
+                  <dt>Chain size</dt><dd>525 · 116 links</dd>
+                  <dt>Axle nut</dt><dd>105 N·m · 77 lb-ft</dd>
+                  <dt>Adjuster locknut</dt><dd>17 N·m · 12.5 lb-ft</dd>
+                  <dt>Service interval</dt><dd>Lube every 600 mi · Tension every 3,000 mi</dd>
+                </dl>
+                <div class="warn">Source: Yamaha YZF-R6 service manual (2017–2020). Always verify against your bike's own manual — torque specs vary by year and model. <strong>If unsure, stop and call us.</strong></div>
+              </div>
+            </div>
+
+            <div class="liability-cta">
+              <div class="liability-cta__head">Not feeling it today?</div>
+              <div class="liability-cta__sub">No judgment. We'll do it in 15 minutes, run a full chain &amp; sprocket inspection, and have you back on the road same day.</div>
+              <button class="btn btn--primary btn--block">
+                <i data-lucide="calendar-plus"></i>
+                Or have us do it · $35
+              </button>
+            </div>
+
+          </div>
+
+          <div class="tabbar">
+            <button class="tabbar__item"><i data-lucide="home"></i><span>Home</span></button>
+            <button class="tabbar__item"><i data-lucide="history"></i><span>History</span></button>
+            <button class="tabbar__item tabbar__item--active"><i data-lucide="wrench"></i><span>Maintain</span></button>
+            <button class="tabbar__item"><i data-lucide="user"></i><span>Profile</span></button>
+          </div>
+        </div>
+        <div class="phone__home"></div>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    lucide.createIcons();
+  </script>
+</body>
+</html>

@@ -1,0 +1,51 @@
+/* ============================================================
+   INDY SUPERBIKES — TYPOGRAPHY TOKENS
+   Display = Saira Condensed (heavy, technical, often italic for
+   speed). UI/body = Barlow. Data/specs = Spline Sans Mono.
+   ============================================================ */
+
+:root {
+  /* ---- Families ---- */
+  --font-display: "Saira Condensed", "Saira", system-ui, sans-serif;
+  --font-heading: "Saira", system-ui, sans-serif;
+  --font-body:    "Barlow", system-ui, -apple-system, sans-serif;
+  --font-mono:    "Spline Sans Mono", ui-monospace, "SFMono-Regular", monospace;
+
+  /* ---- Weights ---- */
+  --fw-regular:  400;  /* @kind font */
+  --fw-medium:   500;  /* @kind font */
+  --fw-semibold: 600;  /* @kind font */
+  --fw-bold:     700;  /* @kind font */
+  --fw-extra:    800;  /* @kind font */
+  --fw-black:    900;  /* @kind font */
+
+  /* ---- Type scale (px-based, modular ~1.25) ---- */
+  --text-2xs:  11px;
+  --text-xs:   12px;
+  --text-sm:   14px;
+  --text-base: 16px;
+  --text-md:   18px;
+  --text-lg:   20px;
+  --text-xl:   24px;
+  --text-2xl:  30px;
+  --text-3xl:  38px;
+  --text-4xl:  48px;
+  --text-5xl:  64px;
+  --text-6xl:  84px;
+  --text-7xl:  112px;
+
+  /* ---- Line heights ---- */
+  --leading-none:    1;
+  --leading-tight:   1.08;
+  --leading-snug:    1.25;
+  --leading-normal:  1.5;
+  --leading-relaxed: 1.65;
+
+  /* ---- Letter spacing ---- */
+  --tracking-tighter: -0.02em;
+  --tracking-tight:   -0.01em;
+  --tracking-normal:  0;
+  --tracking-wide:    0.04em;
+  --tracking-wider:   0.08em;
+  --tracking-widest:  0.16em;   /* eyebrows, labels, badges */
+}

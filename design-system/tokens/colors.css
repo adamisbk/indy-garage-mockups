@@ -1,0 +1,110 @@
+/* ============================================================
+   INDY SUPERBIKES — COLOR TOKENS
+   Yellow-on-black performance palette. Black is the anchor,
+   #FCEA10 is the high-energy accent. Neutrals are a clean,
+   slightly cool industrial gray ramp.
+   ============================================================ */
+
+:root {
+  /* ---- Brand yellow (the signal color) ---- */
+  --yellow-300: #FFF7A0;   /* tint / disabled accent */
+  --yellow-400: #FFF24A;   /* glow / highlight */
+  --yellow-500: #FCEA10;   /* PRIMARY brand yellow */
+  --yellow-600: #E2D000;   /* hover (darker) */
+  --yellow-700: #B8A800;   /* press / yellow text on light */
+  --yellow-050: #FBF6C9;   /* faint yellow wash */
+
+  /* ---- Core black / white ---- */
+  --black:  #0B0B0B;       /* brand black */
+  --white:  #FFFFFF;
+
+  /* ---- Neutral ramp (industrial gray) ---- */
+  --gray-950: #0B0B0B;
+  --gray-900: #121212;
+  --gray-850: #181818;
+  --gray-800: #1E1E1E;
+  --gray-700: #2C2C2C;
+  --gray-600: #3D3D3D;
+  --gray-500: #5C5C5C;
+  --gray-400: #8A8A8A;
+  --gray-300: #B4B4B4;
+  --gray-200: #D7D7D7;
+  --gray-100: #ECECEC;
+  --gray-050: #F6F6F6;
+
+  /* ---- Semantic status (track-flag inspired) ---- */
+  --green-500:  #27C281;   /* green flag / success */
+  --green-050:  #E5F8EF;
+  --red-500:    #E5392B;   /* red flag / danger */
+  --red-050:    #FCE9E7;
+  --blue-500:   #2E90FA;   /* info */
+  --blue-050:   #E7F1FE;
+  /* Warning intentionally reuses brand yellow. */
+
+  /* ============================================================
+     SEMANTIC ALIASES — reference these in product code.
+     Default theme is DARK (the brand's native context).
+     ============================================================ */
+
+  /* Surfaces */
+  --surface-base:    var(--black);      /* page background */
+  --surface-raised:  var(--gray-900);   /* cards, panels */
+  --surface-overlay: var(--gray-850);   /* menus, dialogs */
+  --surface-sunken:  #050505;           /* wells, code */
+  --surface-inverse: var(--white);      /* light blocks on dark */
+
+  /* Text */
+  --text-primary:    var(--white);
+  --text-secondary:  var(--gray-300);
+  --text-muted:      var(--gray-400);
+  --text-disabled:   var(--gray-500);
+  --text-inverse:    var(--black);      /* text on yellow / white */
+  --text-accent:     var(--yellow-500);
+
+  /* Borders & lines */
+  --border-subtle:   var(--gray-800);
+  --border-default:  var(--gray-700);
+  --border-strong:   var(--gray-600);
+  --border-accent:   var(--yellow-500);
+
+  /* Brand / accent */
+  --accent:          var(--yellow-500);
+  --accent-hover:    var(--yellow-400);
+  --accent-press:    var(--yellow-600);
+  --accent-contrast: var(--black);      /* text/icon ON yellow */
+
+  /* Focus ring */
+  --focus-ring:      var(--yellow-500);
+
+  /* Status semantics */
+  --success: var(--green-500);
+  --danger:  var(--red-500);
+  --info:    var(--blue-500);
+  --warning: var(--yellow-500);
+}
+
+/* ============================================================
+   LIGHT SCOPE — opt in by adding class="theme-light".
+   For shop pages / docs that want a bright surface.
+   ============================================================ */
+.theme-light {
+  --surface-base:    var(--white);
+  --surface-raised:  var(--white);
+  --surface-overlay: var(--white);
+  --surface-sunken:  var(--gray-050);
+  --surface-inverse: var(--black);
+
+  --text-primary:    var(--gray-950);
+  --text-secondary:  var(--gray-600);
+  --text-muted:      var(--gray-500);
+  --text-disabled:   var(--gray-400);
+  --text-inverse:    var(--white);
+  --text-accent:     var(--yellow-700);
+
+  --border-subtle:   var(--gray-100);
+  --border-default:  var(--gray-200);
+  --border-strong:   var(--gray-300);
+  --border-accent:   var(--yellow-500);
+
+  --accent-press:    var(--yellow-600);
+}
